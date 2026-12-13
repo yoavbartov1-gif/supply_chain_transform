@@ -1,0 +1,140 @@
+version: 2
+
+models:
+  - name: dim_customers
+    config:
+      contract:
+        enforced: true
+    columns:
+      - name: customer_key
+        data_type: varchar
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_id
+        data_type: varchar
+        data_tests:
+          - not_null
+      - name: order_city
+        data_type: varchar
+      - name: order_region
+        data_type: varchar
+      - name: order_country
+        data_type: varchar
+
+  - name: dim_products
+    config:
+      contract:
+        enforced: true
+    columns:
+      - name: product_key
+        data_type: varchar
+        data_tests:
+          - unique
+          - not_null
+      - name: product_card_id
+        data_type: varchar
+        data_tests:
+          - not_null
+      - name: product_name
+        data_type: varchar
+      - name: category_name
+        data_type: varchar
+      - name: department_id
+        data_type: varchar
+      - name: product_price
+        data_type: double
+
+  - name: fct_orders
+    config:
+      contract:
+        enforced: true
+    columns:
+      - name: order_item_key
+        data_type: varchar
+        data_tests:
+          - unique
+          - not_null
+      - name: order_id
+        data_type: varchar
+        data_tests:
+          - not_null
+      - name: customer_key
+        data_type: varchar
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_key
+      - name: product_key
+        data_type: varchar
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_products')
+                field: product_key
+      - name: ordered_at
+        data_type: timestamp
+      - name: shipped_at
+        data_type: timestamp
+      - name: transaction_type
+        data_type: varchar
+      - name: shipping_mode
+        data_type: varchar
+      - name: delivery_status
+        data_type: varchar
+      - name: late_delivery_risk
+        data_type: integer
+      - name: order_status
+        data_type: varchar
+      - name: sales_amount
+        data_type: double
+      - name: order_item_total
+        data_type: double
+      - name: order_item_quantity
+        data_type: integer
+      - name: product_price
+        data_type: double
+      - name: benefit_per_order
+        data_type: double
+      - name: profit_ratio
+        data_type: double
+
+  - name: dim_calendar
+    description: "Calendar dimension for time-intelligence slicing in Power BI."
+    config:
+      contract:
+        enforced: true
+    columns:
+      - name: date_key
+        data_type: date
+        constraints:
+          - type: not_null
+          - type: primary_key
+        data_tests:
+          - unique
+          - not_null
+      - name: calendar_year
+        data_type: integer
+      - name: quarter_number
+        data_type: integer
+      - name: quarter_name
+        data_type: varchar
+      - name: month_number
+        data_type: integer
+      - name: month_name
+        data_type: varchar
+      - name: month_short
+        data_type: varchar
+      - name: year_month_sort
+        data_type: integer
+      - name: day_of_month
+        data_type: integer
+      - name: iso_day_of_week
+        data_type: integer
+      - name: day_name
+        data_type: varchar
+      - name: is_weekend
+        data_type: boolean
