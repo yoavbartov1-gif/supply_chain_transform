@@ -15,11 +15,13 @@ models:
         data_type: varchar
         data_tests:
           - not_null
-      - name: order_city
+      - name: market
         data_type: varchar
       - name: order_region
         data_type: varchar
       - name: order_country
+        data_type: varchar
+      - name: order_city
         data_type: varchar
 
   - name: dim_products
