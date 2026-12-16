@@ -1,11 +1,7 @@
 
-target/
 dbt_packages/
-logs/
+*.duckdb
+*.duckdb.wal
 .env
-
-*.duckdb
-*.duckdb.wal
-
-*.duckdb
-*.duckdb.wal
+logs/
+target/
