@@ -26,13 +26,13 @@ The pipeline models raw order-item transactions into an analytics-ready star sch
   * `dim_products` — Product catalog attributes.
   * *(Additional dimension view per `models/` directory)*
 
-*(All marts enforce explicit schema contracts so breaking type or column changes fail early during build.)*[cite: 8]
+*(All marts enforce explicit schema contracts so breaking type or column changes fail early during build.)*
 
 ---
 
 ## Data Quality & Testing (`22/22 Passing`)
 
-Running `dbt build` executes 1 table model, 4 view models, and **17 automated data tests** (22/22 checks passing with zero errors or warnings)[cite: 1]:
+Running `dbt build` executes 1 table model, 4 view models, and **17 automated data tests** (22/22 checks passing with zero errors or warnings):
 
 * **15 Schema Tests:** Uniqueness (`unique`), non-null (`not_null`), and referential integrity (`relationships`) checks across primary and foreign keys (e.g., `fct_orders` → `dim_customers`, `dim_products`, and `dim_calendar`)[cite: 1].
 * **2 Singular Business Logic Tests:**
