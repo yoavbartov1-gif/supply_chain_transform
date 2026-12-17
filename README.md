@@ -35,7 +35,7 @@ Running `dbt build` executes 1 table model, 4 view models, and **17 automated da
 
 ## Repository Structure
 
-```text
+text
 supply_chain_transform/
 ├── analyses/
 ├── macros/
@@ -51,7 +51,7 @@ supply_chain_transform/
 
 ## How to Run Locally
 
-```bash
+bash
 # Install dependencies (if any are added)
 dbt deps
 
