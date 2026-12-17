@@ -16,7 +16,6 @@ erDiagram
 ```
 
 The pipeline models raw order-item transactions into an analytics-ready star schema (1 fact table + 4 dimension views):
-The pipeline models raw order-item transactions into an analytics-ready star schema (1 fact table + 4 dimension views):
 
 * **Fact Table:**
   * `fct_orders` — Order-item grain transaction table linking customers, products, and dates.
@@ -36,8 +35,8 @@ Running `dbt build` executes 1 table model, 4 view models, and **17 automated da
 
 * **15 Schema Tests:** Uniqueness (`unique`), non-null (`not_null`), and referential integrity (`relationships`) checks across primary and foreign keys (e.g., `fct_orders` → `dim_customers`, `dim_products`, and `dim_calendar`)[cite: 1].
 * **2 Singular Business Logic Tests:**
-  * `tests/assert_fct_orders_positive_sales.sql` — Ensures order sales values remain positive[cite: 1].
-  * `tests/assert_fct_orders_valid_ship_dates.sql` — Validates chronological integrity of order and ship dates[cite: 1].
+  * `tests/assert_fct_orders_positive_sales.sql` — Ensures order sales values remain positive.
+  * `tests/assert_fct_orders_valid_ship_dates.sql` — Validates chronological integrity of order and ship dates.
 
 ---
 
