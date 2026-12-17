@@ -8,6 +8,14 @@ Built to demonstrate production-grade dimensional modeling, automated data quali
 
 ## Architecture & Data Model
 
+```mermaid
+erDiagram
+    fct_orders }o--|| dim_customers : "customer_key"
+    fct_orders }o--|| dim_products : "product_key"
+    fct_orders }o--|| dim_calendar : "date_key"
+```
+
+The pipeline models raw order-item transactions into an analytics-ready star schema (1 fact table + 4 dimension views):
 The pipeline models raw order-item transactions into an analytics-ready star schema (1 fact table + 4 dimension views):
 
 * **Fact Table:**
