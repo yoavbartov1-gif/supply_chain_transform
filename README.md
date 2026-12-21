@@ -15,25 +15,22 @@ erDiagram
     fct_orders }o--|| dim_calendar : "date_key"
 ```
 
-The pipeline models raw order-item transactions into an analytics-ready star schema (1 fact table + 4 dimension views):
+The pipeline models raw order-item transactions into an analytics-ready star schema (1 fact table + 3 dimension views):
 
 * **Fact Table:**
-  * `fct_orders` — Order-item grain transaction table linking customers, products, and dates.
+  * fct_orders — Order-item grain transaction table linking customers, products, and dates.
 * **Dimensions (Views):**
-  * `dim_calendar` — Calendar date spine for time-series and shipping-lag analysis.
-  * `dim_customers` — Customer dimension attributes.
-  * `dim_products` — Product catalog attributes.
-  * *(Additional dimension view per `models/` directory)*
+dim_calendar, dim_customers, and dim_products (enforced contracts via models/marts/schema.yml).
 
 *(All marts enforce explicit schema contracts so breaking type or column changes fail early during build.)*
 
 ---
 
-## Data Quality & Testing (`22/22 Passing`)
+## Data Quality & Testing (20/20 Passing)
 
-Running `dbt build` executes 1 table model, 4 view models, and **17 automated data tests** (22/22 checks passing with zero errors or warnings):
+Running `dbt build` executes 1 table model, 3 view models, and **16 automated data tests** (20/20 checks passing with zero errors or warnings):
 
-* **15 Schema Tests:** Uniqueness (`unique`), non-null (`not_null`), and referential integrity (`relationships`) checks across primary and foreign keys (e.g., `fct_orders` → `dim_customers`, `dim_products`, and `dim_calendar`).
+* **14 Schema Tests:** Uniqueness (`unique`), non-null (`not_null`), and referential integrity (`relationships`) checks across primary and foreign keys (e.g., `fct_orders` → `dim_customers`, `dim_products`, and `dim_calendar`).
 * **2 Singular Business Logic Tests:**
   * `tests/assert_fct_orders_positive_sales.sql` — Ensures order sales values remain positive.
   * `tests/assert_fct_orders_valid_ship_dates.sql` — Validates chronological integrity of order and ship dates.
@@ -42,7 +39,7 @@ Running `dbt build` executes 1 table model, 4 view models, and **17 automated da
 
 ## Repository Structure
 
-text
+```text
 supply_chain_transform/
 ├── analyses/
 ├── macros/
@@ -58,9 +55,10 @@ supply_chain_transform/
 
 ## How to Run Locally
 
-bash
+```bash
 # Install dependencies (if any are added)
 dbt deps
 
-# Run models and execute all 22 build & data quality checks
-dbt build
+# Run models and execute all 20 build & data quality checks
+
+```
