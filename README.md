@@ -60,5 +60,5 @@ supply_chain_transform/
 dbt deps
 
 # Run models and execute all 20 build & data quality checks
-
+dbt build
 ```
